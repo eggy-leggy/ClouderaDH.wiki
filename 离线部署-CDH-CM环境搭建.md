@@ -83,3 +83,30 @@ ntpdate -d 182.92.12.11
 ```
 
 ## 安装jdk1.8
+卸载其他版本jdk
+```
+yum update
+yum install java-1.8.0-openjdk -y
+```
+
+## 安装配置mysql，并简单优化(mysql 5.7)
+Oracle安装文档 [https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/](https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/)
+```
+# 下载yum源
+wget https://repo.mysql.com//mysql80-community-release-el7-3.noarch.rpm
+# 安装yum源
+rpm -Uvh mysql80-community-release-el7-3.noarch.rpm
+# 查询yum源安装MySQL包
+yum repolist all | grep mysql
+#  如果没有yum-config-manager 使用下面命令安装工具
+# yum -y install yum-utils
+# 禁用MySQL8
+yum-config-manager --disable mysql80-community
+# 启用MySQL5.7安装版本
+yum-config-manager --enable mysql57-community
+# 查看是否只有MySQL5.7
+yum repolist enabled | grep mysql
+# 安装MySQL服务
+yum install mysql-community-server
+
+```
