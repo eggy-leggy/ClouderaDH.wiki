@@ -28,8 +28,8 @@ CDH              下载目录 [http://archive.cloudera.com/cdh5/parcels/5.16.1/]
 
 manifest.json    下载     [http://archive.cloudera.com/cdh5/parcels/5.16.1/manifest.json](http://archive.cloudera.com/cdh5/parcels/5.16.1/manifest.json)
 
-将 CDH 安装包及sha文件copy至 主节点 /opt/cloudera/parcel-repo/ 目录下
-* 注意： CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha1 需要改成 CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha
+将 CDH 安装包及sha文件、manifest.json一同copy至 主节点 /opt/cloudera/parcel-repo/ 目录下
+** 注意： CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha1 需要改成 CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha
 
 ### 配置环境
 * 修改主机名称(node01,node02,node03)
@@ -107,12 +107,24 @@ yum-config-manager --enable mysql57-community
 # 查看是否只有MySQL5.7
 yum repolist enabled | grep mysql
 # 安装MySQL服务
+```
 yum install mysql-community-server
+```
+* 修改/etc/my.cnf文件
+```
+#配置密码校验规则简单
+validate_password_length=1
+validate_password_mixed_case_count=0
+validate_password_number_count=0
+validate_password_policy=LOW
+validate_password_special_char_count=0
 ```
 * 如果是官方版MySQL 密码在/var/log/mysqld.log中查看
 ```
-mysql登录后使用以下命令修改密码
-ALTER USER USER() IDENTIFIED BY 'P@ssw0rd';
+# mysql登录后使用以下命令修改密码
+ALTER USER USER() IDENTIFIED BY '123456';
+```
+## 创建cm库
 ```
 ## cloudera manager Server & Agent 安装
 * 在所有节点，创建/opt/cloudera-manager
@@ -139,6 +151,58 @@ Cloudera管理器服务器和托管服务被配置为在默认情况下使用用
 ```
 useradd --system --home=/opt/cloudera-manager/cm-5.16.1/run/cloudera-scm-server/ --no-create-home --shell=/bin/false --comment "Cloudera SCM User" cloudera-scm
 ```
+### 配置 CM Agent(node01,node02,node03)
+* 配置从节点主机[server_host=node01]
+```
+vi /opt/cloudera-manager/cm-5.16.1/etc/cloudera-scm-agent/config.ini
+```
+
+### 配置 CM Server 的数据库(node01)
+* 在主节点 node1 初始化CM5的数据库：下载 mysql 驱动包
+```
+wget https://cdn.mysql.com//Downloads/Connector-J/mysql-connector-java-5.1.47.tar.gz
+tar xzvf mysql-connector-java-5.1.47.tar.gz
+cd mysql-connector-java-5.1.47
+cp -p mysql-connector-java-5.1.47.jar /opt/cloudera-manager/cm-5.16.1/share/cmf/lib/
+# cd /opt/cloudera-manager/cm-5.16.1/share/cmf/lib/
+```
+* 配置mysql服务
+```
+mysql -uroot -p123456 -e "grant all privileges on *.*  to  'root'@'%'  identified by '123456'  with grant option;flush privileges;" 
+cd /opt/cloudera-manager/cm-5.16.1/share/cmf/schema/
+./scm_prepare_database.sh mysql cm -h node01 -uroot -p123456 --scm-host node01 scm scm scm
+
+# 如果有以下输出 正常
+#[2019-06-03 21:59:42,518] INFO     0[main] - com.cloudera.enterprise.dbutil.DbCommandExecutor.testDbConnection(DbCommandExecutor.java) - Successfully connected to database.
+#All done, your SCM database is configured correctly!
+```
+```
+scm_prepare_database.sh mysql cm -h <hostName> -u<username>  -p<password> --scm-host <hostName>  scm scm scm
+
+对应于：数据库类型  数据库 服务器 用户名 密码  –scm-host  Cloudera_Manager_Server 所在节点……
+```
+
+## 创建 Parcel 目录
+* Manager 节点创建目录/opt/cloudera/parcel-repo
+* Agent 节点创建目录/opt/cloudera/parcels
+
+## 启动 CM Manager&Agent 服务
+* Server 在 node01 (master) 执行：
+```
+/opt/cloudera-manager/cm-5.16.1/etc/init.d/cloudera-scm-server start
+```
+
+* 在 Agents node02\03 (agent) 执行：
+```
+/opt/cloudera-manager/cm-5.16.1/etc/init.d/cloudera-scm-agent start
+```
+
+* 访问 http://Master:7180 若可以访问（用户名、密码：admin），则安装成功。
+
+* Manager 启动成功需要等待一段时间，过程中会在数据库中创建对应的表需要耗费一些时间。
+
+
+
 
 [参考文章一](https://yq.aliyun.com/articles/659448?spm=a2c4e.11153940.blogcont341408.31.2ae662faQQiRIN)
 
