@@ -108,5 +108,14 @@ yum-config-manager --enable mysql57-community
 yum repolist enabled | grep mysql
 # 安装MySQL服务
 yum install mysql-community-server
-
 ```
+* 如果是官方版MySQL 密码在/var/log/mysqld.log中查看
+```
+mysql登录后使用以下命令修改密码
+ALTER USER USER() IDENTIFIED BY 'P@ssw0rd';
+```
+
+
+
+[参考文章一](https://yq.aliyun.com/articles/659448?spm=a2c4e.11153940.blogcont341408.31.2ae662faQQiRIN)
+[参考文章二](https://yq.aliyun.com/articles/341408)
