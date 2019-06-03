@@ -114,8 +114,32 @@ yum install mysql-community-server
 mysql登录后使用以下命令修改密码
 ALTER USER USER() IDENTIFIED BY 'P@ssw0rd';
 ```
+## cloudera manager Server & Agent 安装
+* 在所有节点，创建/opt/cloudera-manager
+```
+mkdir -p /opt/cloudera-manager
+```
+* 在node01上 将 cloudera-manager-centos7-cm5.16.1_x86_64.tar.gz copy至 node02和node03
+```
+for a in 02 03; do scp /opt/cloudera-manager-*.tar.gz root@node$a:/opt/ ; done
 
+## 解压CM
+cd /opt
+tar xvzf cloudera-manager*.tar.gz -C /opt/cloudera-manager
+```
 
+* 创建用户 cloudera-scm（所有节点）
+cloudera-scm 用户说明，摘自官网：
+
+Cloudera Manager Server and managed services are configured to use the user account cloudera-scm by default, creating a user with this name is the simplest approach. This created user, is used automatically after installation is complete.
+
+Cloudera管理器服务器和托管服务被配置为在默认情况下使用用户帐户Cloudera-scm，创建具有这个名称的用户是最简单的方法。创建用户，在安装完成后自动使用。
+
+执行：在所有节点创建cloudera-scm用户
+```
+useradd --system --home=/opt/cloudera-manager/cm-5.16.1/run/cloudera-scm-server/ --no-create-home --shell=/bin/false --comment "Cloudera SCM User" cloudera-scm
+```
 
 [参考文章一](https://yq.aliyun.com/articles/659448?spm=a2c4e.11153940.blogcont341408.31.2ae662faQQiRIN)
+
 [参考文章二](https://yq.aliyun.com/articles/341408)
