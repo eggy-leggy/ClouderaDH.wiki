@@ -56,7 +56,6 @@ vi /etc/hosts
 ```
 * 关闭防火墙和SELinux
 ```
-
 -- 关闭防火墙及SELINUX（master、slave1、slave2均需修改）
 -- 关闭防火墙
 # systemctl stop firewalld.service
@@ -73,17 +72,19 @@ SELINUX=disabled
 -- 重启生效
 reboot
 ```
+
 * 切换yum源(可切换国内yum源或者本地yum源)
 ```
 需要时补充
 ```
 
 ## 设置时间同步 ，安装NTP服务（重点）
-所有节点安装 NTP
+* 所有节点安装 NTP
 ```
 yum install ntp
 ```
 设置同步
+
 ```
 ntpdate -d 182.92.12.11
 ```
@@ -96,7 +97,7 @@ yum install java-1.8.0-openjdk -y
 ```
 
 ## 安装配置mysql，并简单优化(mysql 5.7)
-Oracle安装文档 [https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/](https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/)
+* Oracle安装文档 [https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/](https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/)
 ```
 # 下载yum源
 wget https://repo.mysql.com//mysql80-community-release-el7-3.noarch.rpm
@@ -113,7 +114,7 @@ yum-config-manager --enable mysql57-community
 # 查看是否只有MySQL5.7
 yum repolist enabled | grep mysql
 # 安装MySQL服务
-```
+
 yum install mysql-community-server
 ```
 * 修改/etc/my.cnf文件
