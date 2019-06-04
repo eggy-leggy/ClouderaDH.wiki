@@ -127,12 +127,9 @@ validate_password_policy=LOW
 validate_password_special_char_count=0
 ```
 * 如果是官方版MySQL 密码在/var/log/mysqld.log中查看
-
 ```
 # mysql登录后使用以下命令修改密码
 ALTER USER USER() IDENTIFIED BY '123456';
-```
-## 创建cm库
 ```
 ## cloudera manager Server & Agent 安装
 * 在所有节点，创建/opt/cloudera-manager
