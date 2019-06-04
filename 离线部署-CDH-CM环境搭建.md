@@ -56,6 +56,7 @@ vi /etc/hosts
 ```
 * 关闭防火墙和SELinux
 ```
+
 -- 关闭防火墙及SELINUX（master、slave1、slave2均需修改）
 -- 关闭防火墙
 # systemctl stop firewalld.service
@@ -116,7 +117,6 @@ yum repolist enabled | grep mysql
 yum install mysql-community-server
 ```
 * 修改/etc/my.cnf文件
-```
 #配置密码校验规则简单
 ```
 validate_password_length=1
@@ -126,6 +126,7 @@ validate_password_policy=LOW
 validate_password_special_char_count=0
 ```
 * 如果是官方版MySQL 密码在/var/log/mysqld.log中查看
+
 ```
 # mysql登录后使用以下命令修改密码
 ALTER USER USER() IDENTIFIED BY '123456';
