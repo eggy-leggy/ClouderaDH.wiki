@@ -194,6 +194,9 @@ scm_prepare_database.sh mysql cm -h <hostName> -u<username>  -p<password> --scm-
 ## 启动 CM Manager&Agent 服务
 * Server 在 node01 (master) 执行：
 ```
+# ptree命令不存在
+yum install psmisc -y
+# 启动服务
 /opt/cloudera-manager/cm-5.16.1/etc/init.d/cloudera-scm-server start
 ```
 
