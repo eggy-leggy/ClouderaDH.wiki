@@ -28,8 +28,13 @@ CDH              下载目录 [http://archive.cloudera.com/cdh5/parcels/5.16.1/]
 
 manifest.json    下载     [http://archive.cloudera.com/cdh5/parcels/5.16.1/manifest.json](http://archive.cloudera.com/cdh5/parcels/5.16.1/manifest.json)
 
-将 CDH 安装包及sha文件、manifest.json一同copy至 主节点 /opt/cloudera/parcel-repo/ 目录下
-** 注意： CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha1 需要改成 CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha
+```
+将 CDH 安装包及sha文件、manifest.json一同copy至 主节点 
+/opt/cloudera/parcel-repo/ 目录下
+
+#### 注意： CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha1 需要改成 CDH-5.16.1-1.cdh5.16.1.p0.3-el7.parcel.sha
+```
+
 
 ### 配置环境
 * 修改主机名称(node01,node02,node03)
@@ -113,6 +118,7 @@ yum install mysql-community-server
 * 修改/etc/my.cnf文件
 ```
 #配置密码校验规则简单
+```
 validate_password_length=1
 validate_password_mixed_case_count=0
 validate_password_number_count=0
