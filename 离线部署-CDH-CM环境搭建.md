@@ -211,12 +211,17 @@ yum install psmisc -y
 
 
 ```
-# 安装CDH时 创建数据库
+## 安装CDH时 创建数据库
 CREATE DATABASE amon CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 CREATE DATABASE hive CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 CREATE DATABASE hue CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 CREATE DATABASE oozie CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 ```
+## 安装CDH 测试hive等链接不通时，在下面路径增加jar
+```
+# 注意jar包改名
+/usr/share/java/mysql-connector-java.jar
+``` 
 
 [参考文章一](https://yq.aliyun.com/articles/659448?spm=a2c4e.11153940.blogcont341408.31.2ae662faQQiRIN)
 
