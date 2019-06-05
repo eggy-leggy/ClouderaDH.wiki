@@ -18,3 +18,11 @@ mvn archetype:generate -DgroupId=com.cdh -DartifactId=cdh-sub-simple -Darchetype
   </modules>
 ```
 * 修改cdh-sub-simple目录中的pom.xml文件，把\<groupId>com.cdh\</groupId>和\<version>1.0-SNAPSHOT\</version>去掉，加上\<packaging>jar\</packaging>，因为groupId和version会继承cdh-parent中的groupId和version，packaging设置打包方式为jar
+
+
+## 编译测试
+```
+cd cdh-sub-simple
+mvn package
+java -cp cdh-sub-simple-1.0-SNAPSHOT.jar com.cdh.App
+```
