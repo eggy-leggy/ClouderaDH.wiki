@@ -16,6 +16,7 @@
 ## JavaWordCount 示例说明
 * 运行方式
 1. 需将程序上传是服务器，通过以下命令执行
+2. 参数【hdfs:///user/developuser/ftest/file/wordCountFile.txt】为hdfs系统位置，需通过 hadoop fs -put <lcoalFile> <hdfsPath>
 ```
 # 单机模式
 spark2-submit --class com.cdh.app.JavaWordCount \
