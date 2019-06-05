@@ -17,10 +17,18 @@
 * 运行方式
 1. 需将程序上传是服务器，通过以下命令执行
 ```
-# 参数可根据需要调整
+# 单机模式
 spark2-submit --class com.cdh.app.JavaWordCount \
     --master yarn \
     --deploy-mode client \
+    --executor-memory 1G \
+    --num-executors 1 \
+   spark2-demo-1.0-SNAPSHOT-jar-with-dependencies.jar hdfs:///user/developuser/ftest/file/wordCountFile.txt
+
+# 集群模式
+spark2-submit --class com.cdh.app.JavaWordCount \
+    --master yarn \
+    --deploy-mode cluster\
     --executor-memory 1G \
     --num-executors 1 \
    spark2-demo-1.0-SNAPSHOT-jar-with-dependencies.jar hdfs:///user/developuser/ftest/file/wordCountFile.txt
@@ -29,6 +37,11 @@ spark2-submit --class com.cdh.app.JavaWordCount \
 spark程序可读取本地（file://）和分布式系统（hdfs://）的文件
 
 如果读取file://需要各个集群服务器的同一位置都有该文件，否则会找不到文件，而读取hdfs://文件只要通过hadoop fs -put上传一次即可
+
+
+* 查看运行状态
+**通过cmf平台的【yarn】查看**
+
 
 ## 常见错误
 * 错误一
